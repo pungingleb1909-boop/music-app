@@ -18,6 +18,8 @@ jobs:
         with:
           node-version: '24'
       - run: |
+          mkdir -p www
+          cp index.html app.js hls.min.js www/
           npm install
           npx cap add android
           npx cap sync android
