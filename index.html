@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Музыка.Gemini</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #13111c; color: #f3f0ff; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 20px; }
+    .card { background: #1e1b2e; border-radius: 20px; padding: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); border: 1px solid #2e2947; max-width: 480px; width: 100%; margin: 0 auto; }
+    h1 { font-size: 20px; text-align: center; margin-bottom: 18px; color: #c4b5fd; }
+    .search-box { display: flex; gap: 8px; margin-bottom: 14px; }
+    input[type="text"] { flex: 1; padding: 12px 14px; border-radius: 12px; border: 1px solid #3b3459; background: #13111c; color: #fff; font-size: 16px; outline: none; }
+    input[type="text"]:focus { border-color: #8b5cf6; }
+    button { border: none; border-radius: 12px; background: #2d2844; color: #f3f0ff; font-size: 14px; font-weight: 600; padding: 12px; cursor: pointer; transition: 0.15s; touch-action: manipulation; }
+    button:active { transform: scale(0.96); background: #433b66; }
+    .btn-primary { background: linear-gradient(135deg, #7c3aed, #6d28d9); color: #fff; padding: 12px 18px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; justify-content: center; }
+    .preset { background: #26213b; padding: 8px 14px; border-radius: 20px; font-size: 13px; color: #ddd6fe; }
+    .progress-wrap { margin-bottom: 18px; }
+    .progress-bar { width: 100%; height: 12px; background: #13111c; border-radius: 6px; overflow: hidden; cursor: pointer; position: relative; touch-action: none; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #8b5cf6, #ec4899); border-radius: 6px; transition: width 0.1s linear; }
+    .time-row { display: flex; justify-content: space-between; font-size: 12px; color: #a78bfa; margin-top: 6px; }
+    .controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+    .controls button { padding: 14px 6px; font-size: 13px; }
+    .vol-row { display: flex; align-items: center; gap: 10px; background: #13111c; padding: 10px 14px; border-radius: 12px; margin-bottom: 14px; }
+    input[type="range"] { flex: 1; accent-color: #8b5cf6; height: 6px; }
+    #volText { font-size: 13px; width: 38px; text-align: right; color: #c4b5fd; }
+    .btn-dl { width: 100%; background: #252038; color: #a78bfa; border: 1px dashed #4c4275; margin-bottom: 14px; }
+    .status { text-align: center; font-size: 13px; color: #a5b4fc; background: #13111c; padding: 10px; border-radius: 10px; min-height: 38px; display: flex; align-items: center; justify-content: center; word-break: break-word; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎧 Музыка.Gemini</h1>
+    <div class="search-box">
+      <input type="text" id="topic" placeholder="Жанр, артист или настроение...">
+      <button id="playBtn" class="btn-primary">▶ Найти</button>
+    </div>
+    <div class="presets">
+      <button class="preset" data-q="Lofi">Lofi</button>
+      <button class="preset" data-q="Synthwave">Synthwave</button>
+      <button class="preset" data-q="Ambient">Ambient</button>
+      <button class="preset" data-q="Jazz">Jazz</button>
+      <button class="preset" data-q="Phonk">Phonk</button>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="time-row">
+        <span id="curTime">0:00</span>
+        <span id="totTime">0:00</span>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="prevBtn">⏮ Пред.</button>
+      <button id="pauseBtn">⏸ Пауза</button>
+      <button id="resumeBtn">▶ Дальше</button>
+      <button id="nextBtn">⏭ След.</button>
+    </div>
+    <div class="vol-row">
+      <span id="volIcon">🔊</span>
+      <input type="range" id="volSlider" min="0" max="100" value="85">
+      <span id="volText">85%</span>
+    </div>
+    <button id="dlBtn" class="btn-dl">⬇ Скачать текущий трек</button>
+    <div class="status" id="status">Готов к запуску</div>
+  </div>
+  <audio id="player" preload="auto"></audio>
+  <script src="hls.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
