@@ -1,0 +1,10 @@
+ {
+"appId": "com.gemini.music",
+"appName": "Музыка.Gemini",
+"webDir": "www",
+"plugins": {
+"CapacitorHttp": {
+"enabled": true
+}
+}
+}
